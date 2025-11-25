@@ -52,6 +52,8 @@ class SignIn extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      height: MediaQuery.of(context).size.height / 15,
+      width: MediaQuery.of(context).size.width / 1.5,
       decoration: BoxDecoration(
         gradient: const LinearGradient(
           colors: [Pallete.gradient1, Pallete.gradient2, Pallete.gradient3],
@@ -114,3 +116,4 @@ class SocialButton extends StatelessWidget {
     );
   }
 }
+  
