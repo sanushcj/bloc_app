@@ -47,7 +47,9 @@ class LoginPageController extends StatelessWidget {
 }
 
 class SignIn extends StatelessWidget {
-  const SignIn({super.key});
+  const SignIn({super.key, required this.onPressed});
+
+final  VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -63,7 +65,7 @@ class SignIn extends StatelessWidget {
         borderRadius: BorderRadius.circular(7),
       ),
       child: ElevatedButton(
-        onPressed: () {},
+        onPressed: onPressed,
         style: ElevatedButton.styleFrom(
           fixedSize: const Size(395, 55),
           backgroundColor: Colors.transparent,
@@ -116,4 +118,3 @@ class SocialButton extends StatelessWidget {
     );
   }
 }
-  
