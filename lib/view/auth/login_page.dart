@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:sign_bloc/colors/pallet.dart';
@@ -15,34 +17,38 @@ class LoginPage extends StatelessWidget {
     final passwordController = TextEditingController();
 
     return Scaffold(
-      body: BlocListener<AuthenticationBloc, AuthState>(
+      body: BlocConsumer<AuthenticationBloc, AuthState>(
         listener: (context, state) {
-
-if (state is AuthenticationFailure) {
-  
-          final snackBar = SnackBar(
-            content: Text(state.error),
-            backgroundColor: Colors.red,
-          );
-          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-        } else if (state is AuthenticationSuccess) {
-         print("success");
-        //  Navigator.pushReplacementNamed(context, '/home');
-
-
-
-}if (state is AuthenticationSuccess) {
-      final snackBar = SnackBar(
-            content: Text(state.toString()),
-            backgroundColor: Colors.red,
-          );
-          ScaffoldMessenger.of(context).showSnackBar(snackBar);
-} else {
-  
-}
-
+          if (state is AuthenticationFailure) {
+            final snackBar = SnackBar(
+              content: Text(state.error),
+              backgroundColor: Colors.red,
+            );
+            ScaffoldMessenger.of(context).showSnackBar(snackBar);
+          }
+          if (state is AuthenticationSuccess) {
+            final snackBar = SnackBar(
+              content: Text(state.toString()),
+              backgroundColor: Colors.red,
+            );
+            ScaffoldMessenger.of(context).showSnackBar(snackBar);
+          } else {}
         },
-        child: Container(
+        builder: (BuildContext context, AuthState state) { 
+          if (state is AuthenticationLoading) {
+            log("chakkaaaaa");
+            return Row(
+              children: [
+                Center(
+                  child: CircularProgressIndicator(
+                    color: Pallete.gradient3,
+                  ),
+                ),
+                Text("data")
+              ],
+            );
+          }
+          return Container(
           //color:  Color(0xFF000000),
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
@@ -104,7 +110,8 @@ if (state is AuthenticationFailure) {
               ),
             ],
           ),
-        ),
+        );
+        }
       ),
     );
   }
