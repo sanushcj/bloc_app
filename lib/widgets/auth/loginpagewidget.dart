@@ -16,44 +16,45 @@ class LoginPageController extends StatelessWidget {
   Widget build(BuildContext context) {
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxWidth: 
-        MediaQuery.of(context).size.width / 4,
+        maxWidth: MediaQuery.of(context).size.width / 1.5,
       ),
       child: TextField(
-
         controller: controller,
-        decoration: InputDecoration(  
+        decoration: InputDecoration(
           filled: true,
-          fillColor: const Color.fromARGB(255, 241, 195, 163).withOpacity(  0.3),
-          
-          border: OutlineInputBorder( borderRadius: BorderRadius.all( Radius.circular(10.0),), borderSide: BorderSide(width: 30)  ,gapPadding: 10),
+          // ignore: deprecated_member_use
+          fillColor: const Color.fromARGB(255, 51, 43, 37).withOpacity(0.3),
 
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.all(Radius.circular(10.0)),
+            borderSide: BorderSide(width: 30, color: Pallete.whiteColor),
+            gapPadding: 10,
+          ),
+          focusColor: Pallete.whiteColor,
+          enabledBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Pallete.whiteColor, width: 2),
+          ),
           hintText: hinttext,
           hintStyle: TextStyle(color: Colors.white),
+          focusedBorder: OutlineInputBorder(
+            borderSide: BorderSide(color: Colors.blue, width: 2),
+          ),
         ),
-        style: TextStyle(color: Colors.white,
-      ),)
+        style: TextStyle(color: Colors.white),
+      ),
     );
   }
 }
 
-
-
 class SignIn extends StatelessWidget {
-  const SignIn({
-    super.key,
-  });
+  const SignIn({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
         gradient: const LinearGradient(
-          colors: [
-            Pallete.gradient1,
-            Pallete.gradient2,
-            Pallete.gradient3,
-          ],
+          colors: [Pallete.gradient1, Pallete.gradient2, Pallete.gradient3],
           begin: Alignment.bottomLeft,
           end: Alignment.topRight,
         ),
@@ -62,7 +63,6 @@ class SignIn extends StatelessWidget {
       child: ElevatedButton(
         onPressed: () {},
         style: ElevatedButton.styleFrom(
-          
           fixedSize: const Size(395, 55),
           backgroundColor: Colors.transparent,
           shadowColor: Colors.transparent,
@@ -75,7 +75,6 @@ class SignIn extends StatelessWidget {
     );
   }
 }
-
 
 class SocialButton extends StatelessWidget {
   final String iconPath;
@@ -90,28 +89,26 @@ class SocialButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-   // print("hiiii");
-    return TextButton.icon(
-      onPressed: () {},
-      icon: Image(width: 30,
-        image: AssetImage(iconPath),
-      ),
-      label: Text(
-        label,
-        style: const TextStyle(
-          color: Pallete.whiteColor,
-          fontSize: 17,
-        ),
-      ),
-      style: TextButton.styleFrom(
-        backgroundColor: Pallete.borderColor.withOpacity( 0.3),
-        padding: EdgeInsets.symmetric(vertical: 30, horizontal: horizontalPadding),
-        shape: RoundedRectangleBorder(
-          side: const BorderSide(
-            color: Pallete.borderColor,
-            width: 3,
+    // print("hiiii");
+    return Flexible(
+      flex: 1,
+      child: SizedBox(
+        height: MediaQuery.of(context).size.height / 15,
+        width: MediaQuery.of(context).size.width/2,
+        //height: 1,
+
+        child: TextButton.icon(
+          onPressed: () {
+         //   print("button_workeddd");
+          },
+          icon: Image(image: AssetImage(iconPath), height: 30, width: 30),
+          label: Text(
+            label,
+            style: const TextStyle(color: Pallete.whiteColor, fontSize: 17),
           ),
-          borderRadius: BorderRadius.circular(10),
+          style: ButtonStyle(
+            backgroundColor: WidgetStateProperty.all(Pallete.borderColor),
+          ),
         ),
       ),
     );
